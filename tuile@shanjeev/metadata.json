@@ -1,0 +1,9 @@
+{
+    "uuid": "tuile@shanjeev",
+    "name": "Tuile",
+    "description": "Tiling automatique pour Cinnamon, qui laisse l'émulateur Android tranquille.",
+    "version": "1.0.0",
+    "author": "Randriantahina",
+    "url": "https://github.com/Randriantahina/Tuile",
+    "cinnamon-version": ["6.0", "6.2", "6.4", "6.6"]
+}

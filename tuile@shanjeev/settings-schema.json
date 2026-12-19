@@ -1,0 +1,414 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": [
+            "page-tiling",
+            "page-floating",
+            "page-borders",
+            "page-keys"
+        ],
+        "page-tiling": {
+            "type": "page",
+            "title": "Tiling",
+            "sections": [
+                "tiling"
+            ]
+        },
+        "tiling": {
+            "type": "section",
+            "title": "Disposition",
+            "keys": [
+                "innerGap",
+                "outerGap",
+                "minTileWidth",
+                "minTileHeight",
+                "noTileWorkspaces"
+            ]
+        },
+        "page-floating": {
+            "type": "page",
+            "title": "Fenêtres flottantes",
+            "sections": [
+                "floating"
+            ]
+        },
+        "floating": {
+            "type": "section",
+            "title": "Fenêtres flottantes",
+            "keys": [
+                "floatSizePercent",
+                "floatOnTop",
+                "floatRules",
+                "exemptRules"
+            ]
+        },
+        "page-borders": {
+            "type": "page",
+            "title": "Bordures",
+            "sections": [
+                "borders"
+            ]
+        },
+        "borders": {
+            "type": "section",
+            "title": "Bordures (focus et flottantes)",
+            "keys": [
+                "borders",
+                "focusColor",
+                "floatColor",
+                "borderWidth",
+                "cornerRadius",
+                "cornerEach",
+                "radiusTopLeft",
+                "radiusTopRight",
+                "radiusBottomLeft",
+                "radiusBottomRight"
+            ]
+        },
+        "page-keys": {
+            "type": "page",
+            "title": "Clavier",
+            "sections": [
+                "keys"
+            ]
+        },
+        "keys": {
+            "type": "section",
+            "title": "Raccourcis de Tuile",
+            "keys": [
+                "keyToggleTiling",
+                "keyToggleWorkspace",
+                "keyToggleSplit",
+                "keyRetile",
+                "keyToggleFloat",
+                "keyAlwaysFloat",
+                "keyCheatSheet",
+                "keyFocusLeft",
+                "keyFocusRight",
+                "keyFocusUp",
+                "keyFocusDown",
+                "keySwapLeft",
+                "keySwapRight",
+                "keySwapUp",
+                "keySwapDown"
+            ]
+        }
+    },
+    "keyToggleTiling": {
+        "type": "keybinding",
+        "default": "<Super><Control>t",
+        "description": "Mettre en pause ou reprendre le tiling partout"
+    },
+    "keyToggleWorkspace": {
+        "type": "keybinding",
+        "default": "<Super><Alt>t",
+        "description": "Activer ou couper le tiling sur cet espace de travail"
+    },
+    "keyToggleFloat": {
+        "type": "keybinding",
+        "default": "<Super>t",
+        "description": "Faire flotter ou tuiler la fenêtre active"
+    },
+    "keyAlwaysFloat": {
+        "type": "keybinding",
+        "default": "<Super><Shift>t",
+        "description": "Toujours faire flotter cette application, ou arrêter"
+    },
+    "keyFocusLeft": {
+        "type": "keybinding",
+        "default": "<Super><Control>Left",
+        "description": "Aller à la fenêtre de gauche"
+    },
+    "keyFocusRight": {
+        "type": "keybinding",
+        "default": "<Super><Control>Right",
+        "description": "Aller à la fenêtre de droite"
+    },
+    "keyFocusUp": {
+        "type": "keybinding",
+        "default": "<Super><Control>Up",
+        "description": "Aller à la fenêtre du haut"
+    },
+    "keyFocusDown": {
+        "type": "keybinding",
+        "default": "<Super><Control>Down",
+        "description": "Aller à la fenêtre du bas"
+    },
+    "keyCheatSheet": {
+        "type": "keybinding",
+        "default": "<Super><Control>slash",
+        "description": "Afficher l'état et les raccourcis"
+    },
+    "innerGap": {
+        "type": "spinbutton",
+        "default": 8,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Espace entre les fenêtres"
+    },
+    "outerGap": {
+        "type": "spinbutton",
+        "default": 8,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Marge extérieure",
+        "tooltip": "Espace entre les tuiles et le bord de l'écran ou les panneaux."
+    },
+    "minTileWidth": {
+        "type": "spinbutton",
+        "default": 200,
+        "min": 0,
+        "max": 2000,
+        "step": 10,
+        "units": "px",
+        "description": "Largeur minimale d'une tuile",
+        "tooltip": "Les fenêtres en trop flottent et restent où vous les mettez. 0 = sans limite."
+    },
+    "minTileHeight": {
+        "type": "spinbutton",
+        "default": 120,
+        "min": 0,
+        "max": 2000,
+        "step": 10,
+        "units": "px",
+        "description": "Hauteur minimale d'une tuile",
+        "tooltip": "Les fenêtres en trop flottent et restent où vous les mettez. 0 = sans limite."
+    },
+    "floatSizePercent": {
+        "type": "spinbutton",
+        "default": 60,
+        "min": 20,
+        "max": 90,
+        "step": 5,
+        "units": "%",
+        "description": "Taille d'une fenêtre mise en flottant",
+        "tooltip": "Utilisée quand la fenêtre n'a pas de taille antérieure à restaurer."
+    },
+    "floatOnTop": {
+        "type": "switch",
+        "default": true,
+        "description": "Garder les fenêtres flottantes au premier plan",
+        "tooltip": "Seulement les fenêtres que Tuile fait flotter."
+    },
+    "floatRules": {
+        "type": "list",
+        "description": "Applications qui s'ouvrent en flottant",
+        "columns": [
+            {
+                "id": "enabled",
+                "title": "Active",
+                "type": "boolean",
+                "default": true
+            },
+            {
+                "id": "wmclass",
+                "title": "Classe de fenêtre",
+                "type": "string",
+                "default": ""
+            },
+            {
+                "id": "title",
+                "title": "Titre contient (facultatif)",
+                "type": "string",
+                "default": ""
+            }
+        ],
+        "default": [
+            {
+                "enabled": true,
+                "wmclass": "cinnamon-settings*",
+                "title": ""
+            },
+            {
+                "enabled": true,
+                "wmclass": "xlet-settings*",
+                "title": ""
+            },
+            {
+                "enabled": true,
+                "wmclass": "fontforge*",
+                "title": ""
+            },
+            {
+                "enabled": true,
+                "wmclass": "gnome-font-viewer*",
+                "title": ""
+            },
+            {
+                "enabled": true,
+                "wmclass": "copyq*",
+                "title": ""
+            },
+            {
+                "enabled": true,
+                "wmclass": "jetbrains-*",
+                "title": "win0"
+            }
+        ]
+    },
+    "noTileWorkspaces": {
+        "type": "entry",
+        "default": "",
+        "description": "Espaces de travail sans tiling",
+        "tooltip": "Numéros des espaces, par exemple : 4, 9 ou 7-9. Vide = tiling partout."
+    },
+    "layoutTrees": {
+        "type": "generic",
+        "default": {}
+    },
+    "borders": {
+        "type": "switch",
+        "default": true,
+        "description": "Bordure sur la fenêtre active et les flottantes"
+    },
+    "focusColor": {
+        "type": "colorchooser",
+        "default": "rgb(0,255,204)",
+        "description": "Fenêtre active",
+        "dependency": "borders"
+    },
+    "floatColor": {
+        "type": "colorchooser",
+        "default": "rgb(255,0,255)",
+        "description": "Fenêtre flottante (inactive)",
+        "dependency": "borders"
+    },
+    "borderWidth": {
+        "type": "spinbutton",
+        "default": 2,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "units": "px",
+        "description": "Épaisseur de la bordure",
+        "dependency": "borders"
+    },
+    "cornerRadius": {
+        "type": "spinbutton",
+        "default": 8,
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "units": "px",
+        "description": "Arrondi des coins",
+        "tooltip": "À accorder avec le thème. 0 = coins carrés.",
+        "dependency": "!cornerEach"
+    },
+    "cornerEach": {
+        "type": "switch",
+        "default": true,
+        "description": "Régler chaque coin séparément",
+        "tooltip": "Utile si le thème n'arrondit que le haut.",
+        "dependency": "borders"
+    },
+    "radiusTopLeft": {
+        "type": "spinbutton",
+        "default": 11,
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "units": "px",
+        "description": "Arrondi en haut à gauche",
+        "dependency": "cornerEach"
+    },
+    "radiusTopRight": {
+        "type": "spinbutton",
+        "default": 11,
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "units": "px",
+        "description": "Arrondi en haut à droite",
+        "dependency": "cornerEach"
+    },
+    "radiusBottomLeft": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "units": "px",
+        "description": "Arrondi en bas à gauche",
+        "dependency": "cornerEach"
+    },
+    "radiusBottomRight": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "units": "px",
+        "description": "Arrondi en bas à droite",
+        "dependency": "cornerEach"
+    },
+    "keyToggleSplit": {
+        "type": "keybinding",
+        "default": "<Super>j",
+        "description": "Changer le sens de la découpe"
+    },
+    "keyRetile": {
+        "type": "keybinding",
+        "default": "<Super><Shift>r",
+        "description": "Réorganiser maintenant"
+    },
+    "keySwapLeft": {
+        "type": "keybinding",
+        "default": "<Super><Control><Shift>Left",
+        "description": "Échanger avec la fenêtre de gauche"
+    },
+    "keySwapRight": {
+        "type": "keybinding",
+        "default": "<Super><Control><Shift>Right",
+        "description": "Échanger avec la fenêtre de droite"
+    },
+    "keySwapUp": {
+        "type": "keybinding",
+        "default": "<Super><Control><Shift>Up",
+        "description": "Échanger avec la fenêtre du haut"
+    },
+    "keySwapDown": {
+        "type": "keybinding",
+        "default": "<Super><Control><Shift>Down",
+        "description": "Échanger avec la fenêtre du bas"
+    },
+    "exemptRules": {
+        "type": "list",
+        "description": "Fenêtres intouchables : flottantes, jamais déplacées ni redimensionnées",
+        "columns": [
+            {
+                "id": "enabled",
+                "title": "Active",
+                "type": "boolean",
+                "default": true
+            },
+            {
+                "id": "wmclass",
+                "title": "Classe de fenêtre",
+                "type": "string",
+                "default": ""
+            },
+            {
+                "id": "title",
+                "title": "Titre contient (facultatif)",
+                "type": "string",
+                "default": ""
+            }
+        ],
+        "default": [
+            {
+                "enabled": true,
+                "wmclass": "qemu-system*",
+                "title": ""
+            },
+            {
+                "enabled": true,
+                "wmclass": "emulator",
+                "title": ""
+            }
+        ]
+    }
+}
