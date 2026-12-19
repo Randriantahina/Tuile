@@ -2,8 +2,6 @@
 
 Tiling automatique pour Linux Mint Cinnamon (X11). Une fenêtre s'ouvre, elle prend sa place ; elle se ferme, les autres récupèrent l'espace. Cinnamon reste votre bureau.
 
-Dérivé de [MintyWM](https://github.com/leematthewjackson/MintyWM) de Lee Matthew Jackson, sous licence GPL-3.0.
-
 ## L'émulateur Android
 
 La fenêtre de l'émulateur est **intouchable** : elle flotte au premier plan et Tuile ne la déplace ni ne la redimensionne jamais. La liste « Fenêtres intouchables » des réglages permet d'en ajouter d'autres (`xprop WM_CLASS` puis clic sur la fenêtre donne sa classe).
