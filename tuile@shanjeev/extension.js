@@ -565,7 +565,7 @@ class Tuile {
 
     toggleFloat() {
         const win = global.display.focus_window;
-        if (!win || !this._known.has(win)) return;
+        if (!win || !this._known.has(win) || this._isUntouchable(win)) return;
         this._userTouched.add(win);    // from now on this window ignores the floating-apps list
         this._ruled.delete(win);
         this._parked = this._parked.filter((w) => w !== win);
@@ -582,6 +582,7 @@ class Tuile {
     // When a window is floated, put it back where it was before we tiled it.
     // If that was (nearly) full screen, or unknown, use a centred window instead.
     _restoreFloat(win) {
+        if (this._isUntouchable(win)) return;
         try {
             const workspace = global.workspace_manager.get_active_workspace();
             const area = this._workArea(workspace, win.get_monitor(), win);
@@ -826,12 +827,23 @@ class Tuile {
 
     // Decide, once the window's class is known, whether the floating-apps list makes it float.
     _applyRule(win, force) {
+        // Les règles "intouchables" passent avant tout, même avant un choix fait à la main.
+        if (this._isUntouchable(win)) {
+            this._floating.add(win);
+            this._ruled.add(win);
+            this._decided.add(win);
+            this._parked = this._parked.filter((w) => w !== win);
+            this._saved.delete(win);
+            this._targets.delete(win);
+            return;
+        }
         if (this._userTouched.has(win)) return;
         if (!force && this._decided.has(win)) return;
         const id = this._winIdentity(win);
         if (!id) return;
-        const d = Rules.ruleDecision(CONFIG.floatRules, id.cls, id.inst, id.title);
-        if (d === null) return;   // not known yet; try again on the next pass
+        const kind = Rules.classify(CONFIG.exemptRules, CONFIG.floatRules, id);
+        if (kind === null) return;   // pas encore identifiable ; on réessaiera
+        const d = kind === "float";
         this._decided.add(win);
         if (d) {
             this._floating.add(win);
@@ -843,6 +855,12 @@ class Tuile {
             this._ruled.delete(win);
             this._bump(win);
         }
+    }
+
+    // Une fenêtre intouchable (émulateur Android) n'est jamais déplacée ni redimensionnée.
+    _isUntouchable(win) {
+        const id = this._winIdentity(win);
+        return !!id && Rules.ruleDecision(CONFIG.exemptRules, id.cls, id.inst, id.title) === true;
     }
 
     // The list changed: look at every window again.
@@ -862,7 +880,7 @@ class Tuile {
     // Super+Shift+T: put the focused window's app on the floating list, or take it off again.
     alwaysFloat() {
         const win = global.display.focus_window;
-        if (!win || !this._known.has(win)) return;
+        if (!win || !this._known.has(win) || this._isUntouchable(win)) return;
         const id = this._winIdentity(win);
         const name = id && (id.cls || id.inst);
         if (!name) {
@@ -953,7 +971,14 @@ class Tuile {
             if (this._veil.has(win)) this._settle();
             if (this._mayHaveBorder(win)) this._refreshBorder(win);
         });
+        add("notify::wm-class", () => { this._decided.delete(win); this._settle(); });
         this._winConns.set(win, ids);
+        // Une fenêtre qui n'annonce jamais sa classe finit quand même par être tuilée.
+        this._later(1000, () => {
+            if (!this._known.has(win) || this._decided.has(win)) return;
+            this._decided.add(win);
+            this._settle();
+        });
     }
 
     _forget(win) {
@@ -1015,7 +1040,10 @@ class Tuile {
             if (win.is_fullscreen()) return "plein écran";
             if (win.get_transient_for()) return "boîte de dialogue";
             if (!win.allows_move() || win.resizeable === false) return "ne peut pas être déplacée ou redimensionnée";
+            if (this._isUntouchable(win)) return "intouchable";
             if (this._floating.has(win)) return this._ruled.has(win) ? "flottante (liste)" : "flottante";
+            // Ne rien tuiler avant de savoir de quelle application il s'agit.
+            if (!this._decided.has(win) && !this._userTouched.has(win)) return "application pas encore identifiée";
             if (!this._onScreen(win)) return "invisible (minuscule ou hors écran)";
             return null;
         } catch (e) {
@@ -1322,6 +1350,7 @@ class Tuile {
     // after that the window stays wherever the user left it, even if a later
     // pass floats it again.
     _floatDidNotFit(win, area) {
+        if (this._isUntouchable(win)) return false;
         const fresh = this._parked.indexOf(win) < 0;
         if (fresh) this._parked.push(win);
         this._floating.add(win);
@@ -1369,6 +1398,7 @@ class Tuile {
     // Returns true when the window turned out to be bigger than its tile, i.e. it has
     // a minimum size we did not know about, so the layout should be worked out again.
     _place(win, r, area) {
+        if (this._isUntouchable(win)) return false;
         try {
             this._untile(win);
             if (win.get_maximized()) win.unmaximize(Meta.MaximizeFlags.BOTH);
@@ -1526,6 +1556,7 @@ class Tuile {
     // Make the app redraw: shrink it by a pixel and put it straight back. Each change is
     // a fresh request the app has to answer, which lets Muffin move the picture again.
     _nudge(win) {
+        if (this._isUntouchable(win)) return;
         try {
             if (win.get_maximized() || win.is_fullscreen()) return;
             const f = win.get_frame_rect();
@@ -1539,6 +1570,7 @@ class Tuile {
     // Last resort: put the picture where the window really is. Muffin takes over again
     // the next time the app redraws.
     _snapPicture(win) {
+        if (this._isUntouchable(win)) return;
         try {
             const wa = win.get_compositor_private();
             const b = win.get_buffer_rect();
